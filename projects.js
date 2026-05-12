@@ -1,64 +1,44 @@
-const projects = [
+window.projectsData = [
   {
-    title: "Stock Forum Website",
-    description: "Full-stack Reddit-style forum with Spring Boot, React, and PostgreSQL, featuring secure authentication and live interactions.",
-    technologies: ["Java", "Spring Boot", "React", "Next.js", "PostgreSQL", "JUnit"],
-    githubUrl: "https://github.com/mthwtsng/sports-forum"
+    title: "Real-Time Event-Driven Trading System",
+    description: "Low-latency distributed system for real-time event streams with asynchronous execution, geo-distributed deployment, and latency-aware fee optimization.",
+    technologies: ["Rust", "WebSockets", "UDP", "AWS", "GCP"],
+    githubUrl: "#"
   },
   {
-    title: "Market Alert System",
-    description: "Asynchronous Discord bot for stock price alerts, powered by Python's asyncio and MongoDB with TTL-based caching.",
-    technologies: ["Python", "Asyncio", "Pandas", "MongoDB", "Discord API"],
+    title: "Stock Alert Bot",
+    description: "Python Discord bot for automated stock alerts with persistent alert management, scheduled price checks, and async price retrieval.",
+    technologies: ["Python", "AWS Lambda", "DynamoDB", "Discord API", "Asyncio"],
     githubUrl: "https://github.com/mthwtsng/StockAlertBot"
   },
   {
+    title: "Full-Stack Forum Platform",
+    description: "Forum platform with Spring Boot REST APIs, a Next.js frontend, secure authentication, and a PostgreSQL schema for scalable persistence.",
+    technologies: ["Java", "Spring Boot", "React", "Next.js", "PostgreSQL"],
+    githubUrl: "https://github.com/mthwtsng/sports-forum"
+  },
+  {
     title: "Machine Learning Trading Simulator",
-    description: "Built a trading simulation pipeline using ensemble ML models to predict stock movements and visualize portfolio performance.",
-    technologies: ["Python", "NumPy", "Pandas", "scikit-learn", "Matplotlib", "yFinance"],
+    description: "Trading simulation pipeline using ensemble models to predict movement and visualize performance.",
+    technologies: ["Python", "NumPy", "Pandas", "scikit-learn", "Matplotlib"],
     githubUrl: "#"
   },
   {
     title: "Trading Interface",
-    description: "Developed a real-time trading UI integrating IBKR API and yFinance for order execution and strategy backtesting.",
+    description: "Real-time trading UI integrating IBKR and yFinance for execution and backtesting.",
     technologies: ["Python", "Tkinter", "Pandas", "yFinance"],
     githubUrl: "https://github.com/mthwtsng/Trading-dashboard"
   },
   {
-    title: "Gait Analysis Toolkit",
-    description: "Processed 100,000+ accelerometer data points with FFT and PCA for gait asymmetry detection and clinical insights.",
-    technologies: ["Python", "NumPy", "Pandas", "SciPy", "scikit-learn", "Matplotlib"],
-    githubUrl: "https://github.com/mthwtsng/Gait-Analysis"
-  },
-{
-  title: "Childhelp Inventory Management",
-  description: "Full-stack web application for managing inventory with real-time analytics dashboard, developed in a 5-person Agile team.",
-  technologies: ["Java", "Spring Boot", "PostgreSQL", "HTML", "CSS", "JavaScript", "Chart.js"],
-  githubUrl: "https://github.com/mthwtsng/Inventory-Management"
-},
-  {
-    title: "Solana Token Scanner",
-    description: "Real-time analytics tool for Solana token launches, checking LP lock status, honeypot risk, and buy/sell tax.",
-    technologies: ["Python", "Asyncio", "WebSockets", "Solana API"],
-    githubUrl: "#"
-  },
-  {
-    title: "BMP Image Compression Tool",
-    description: "Custom BMP parser and LZW compressor with Tkinter GUI and RGB/YUV visualization capabilities.",
-    technologies: ["Python", "Tkinter", "NumPy", "LZW"],
-    githubUrl: "#"
+    title: "Childhelp Inventory Management",
+    description: "Full-stack inventory management app with a real-time analytics dashboard built in a small Agile team.",
+    technologies: ["Java", "Spring Boot", "PostgreSQL", "HTML", "CSS", "JavaScript", "Chart.js"],
+    githubUrl: "https://github.com/mthwtsng/Inventory-Management"
   },
   {
     title: "Custom Unix Shell",
-    description: "Implemented a fully functional command-line shell in C supporting process creation, I/O redirection, history, and signal handling.",
+    description: "Unix shell in C with process control, signal handling, I/O redirection, piping, and command history buffering.",
     technologies: ["C", "System Calls", "Signals", "Process Management"],
     githubUrl: "https://github.com/mthwtsng/Shell-Project"
-  },
-  {
-    title: "Custom Memory Allocator",
-    description: "Dynamic memory allocator in C supporting best-fit/first-fit selection, coalescing, and metadata tracking.",
-    technologies: ["C", "Memory Management", "Linked Lists", "Heap Allocation"],
-    githubUrl: "#"
   }
 ];
-
-export default projects;

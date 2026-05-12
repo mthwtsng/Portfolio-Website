@@ -3,368 +3,120 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matthew Tseng | Computer Science Portfolio</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="description" content="Matthew Tseng's minimal portfolio website.">
+    <title>Matthew Tseng | Vancouver Software Engineer</title>
+    <script>
+        window.tailwind = window.tailwind || {};
+        window.tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                        mono: ['IBM Plex Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
-
-<body>
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="#home">Matthew Tseng</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#resume">Resume</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Home Section -->
-    <section id="home">
-        <div class="container">
-            <div class="home-content">
-                <h1 class="home-title">Hi, I'm <span class="highlight">Matthew Tseng</span></h1>
-                <h2 class="home-subtitle">Computer Science Student & Developer</h2>
-                <p class="home-description">
-                    I build full-stack applications with modern technologies and have a passion for 
-                    software engineering, financial markets, and data analysis.
-                </p>
-                <div class="home-buttons">
-                    <a href="#portfolio" class="btn btn-primary">View My Work</a>
-                    <a href="#contact" class="btn btn-outline-light">Get In Touch</a>
-                </div>
-                <div class="social-links">
-                    <a href="https://www.linkedin.com/in/mthwtsng/" target="_blank"><i class="bi bi-linkedin"></i></a>
-                    <a href="https://github.com/mthwtsng" target="_blank"><i class="bi bi-github"></i></a>
-                    <a href="mailto:mthwtsng@gmail.com"><i class="bi bi-envelope"></i></a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about">
-        <div class="container">
-            <div class="section-title">
-                <h2>About Me</h2>
-            </div>
-            <div class="row align-items-center">
-                <div class="col-lg-4 mb-4">
-                    <div class="profile-image">
-                        <img src="img/dog.jpg" alt="Matthew Tseng" class="img-fluid rounded">
-                    </div>
-                </div>
-                <div class="col-lg-8">
-                    <div class="about-content">
-                        <h3>Computer Science Student at Simon Fraser University</h3>
-                        <p>
-                            I'm a third-year Computer Science student passionate about building impactful software solutions. 
-                            My focus is on full-stack development with Spring Boot and React, but I also have experience with 
-                            data analysis, machine learning, and financial applications.
+<body class="bg-neutral-50 text-neutral-900 antialiased font-sans">
+    <main class="mx-auto max-w-6xl px-5 py-10 sm:px-6 sm:py-12 lg:px-8">
+        <div class="grid gap-10 lg:gap-12 lg:grid-cols-3 lg:items-start">
+            <div class="lg:col-span-2 space-y-12">
+                <header class="space-y-4 border-b border-neutral-200 pb-8">
+                    <p class="text-[11px] font-mono uppercase tracking-[0.22em] text-neutral-500">Portfolio</p>
+                    <div class="space-y-3">
+                        <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">Matthew Tseng</h1>
+                        <p class="max-w-2xl text-base leading-7 text-neutral-700 sm:text-lg">
+                            Software engineering co-op at Forward Security building practical full-stack systems, security tooling, and data pipelines.
                         </p>
+                    </div>
+                    <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-500">
+                        Vancouver, BC
+                    </p>
+                </header>
 
-                        <p>
-                        Experienced in designing scalable REST APIs and full-stack systems integrating
-                        <strong>Spring Boot</strong> and <strong>React/Next.js</strong>, with robust data models in 
-                        <strong>PostgreSQL</strong> and <strong>MongoDB</strong>. Proficient in API versioning, 
-                        authentication (JWT, OAuth), and CI/CD workflows using Git and Docker.
-                        </p>
+                <section id="about" class="space-y-4">
+                    <h2 class="text-[11px] font-mono uppercase tracking-[0.22em] text-neutral-500">About</h2>
+                    <p class="max-w-3xl text-sm leading-7 text-neutral-700 sm:text-base">
+                        I’m a Computer Science student at Simon Fraser University interested in backend systems, distributed infrastructure, and practical software engineering. Recently, I’ve been building internal security tooling, low-latency event-driven systems, and full-stack web applications using Rust, Python, Java, TypeScript, and SQL.
+                    </p>
+                </section>
 
-                        <div class="about-details">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <ul>
-                                        <li><strong>Degree:</strong> Bachelor of Science in Computer Science</li>
-                                        <li><strong>University:</strong> Simon Fraser University</li>
-                                        <li><strong>Location:</strong> Burnaby, BC, Canada</li>
-                                    </ul>
-                                </div>
-                                <div class="col-md-6">
-                                    <ul>
-                                        <li><strong>Email:</strong> mthwtsng@gmail.com</li>
-                                        <li><strong>Graduation:</strong> Expected 2026</li>
-                                        <li><strong>Interests:</strong> Golf, Hockey, Crypto, Financial Markets</li>
-                                    </ul>
-                                </div>
+                <section id="education" class="space-y-5">
+                    <div class="flex items-end justify-between gap-4 border-b border-neutral-200 pb-3">
+                        <h2 class="text-[11px] font-mono uppercase tracking-[0.22em] text-neutral-500">Education</h2>
+                        <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-400">Current</span>
+                    </div>
+                    <article class="py-4">
+                        <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                            <div class="space-y-1">
+                                <h3 class="text-sm font-medium text-neutral-900">Simon Fraser University</h3>
+                                <p class="text-sm text-neutral-600">B.Sc. in Computer Science</p>
                             </div>
+                            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-500 sm:text-right">
+                                Expected April 2027
+                            </p>
                         </div>
-                        <div class="skills">
-                            <h4>Technical Skills</h4>
-                            <div class="skills-container">
-                                <div class="skill-category">
-                                    <h5>Languages</h5>
-                                    <div class="skill-tags">
-                                        <span class="skill-tag">Java</span>
-                                        <span class="skill-tag">Python</span>
-                                        <span class="skill-tag">JavaScript</span>
-                                        <span class="skill-tag">TypeScript</span>
-                                        <span class="skill-tag">SQL</span>
-                                    </div>
-                                </div>
-                                <div class="skill-category">
-                                    <h5>Frameworks</h5>
-                                    <div class="skill-tags">
-                                        <span class="skill-tag">Spring Boot</span>
-                                        <span class="skill-tag">React.js</span>
-                                        <span class="skill-tag">Next.js</span>
-                                        <span class="skill-tag">Flask</span>
-                                    </div>
-                                </div>
-                                <div class="skill-category">
-                                    <h5>Databases</h5>
-                                    <div class="skill-tags">
-                                        <span class="skill-tag">PostgreSQL</span>
-                                        <span class="skill-tag">MongoDB</span>
-                                    </div>
-                                </div>
-                                <div class="skill-category">
-                                    <h5>Tools</h5>
-                                    <div class="skill-tags">
-                                        <span class="skill-tag">Git</span>
-                                        <span class="skill-tag">Docker</span>
-                                        <span class="skill-tag">Linux</span>
-                                        <span class="skill-tag">VS Code</span>
-                                    </div>
-                                </div>
-                                <div class="skill-category">
-                                    <h5>Data Science</h5>
-                                    <div class="skill-tags">
-                                        <span class="skill-tag">Pandas</span>
-                                        <span class="skill-tag">NumPy</span>
-                                        <span class="skill-tag">Scikit-learn</span>
-                                        <span class="skill-tag">Matplotlib</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                    </article>
+                </section>
+
+                <section id="experience" class="space-y-5">
+                    <div class="flex items-end justify-between gap-4 border-b border-neutral-200 pb-3">
+                        <h2 class="text-[11px] font-mono uppercase tracking-[0.22em] text-neutral-500">Work Experience</h2>
+                        <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-400">Selected</span>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
+                    <div id="experience-list" class="space-y-0"></div>
+                </section>
 
-<!-- Portfolio Section -->
-<section id="portfolio">
-  <div class="container">
-    <div class="section-title">
-      <h2>My Projects</h2>
-      <p>Here are some of the technical projects I've built across data, software, and systems domains.</p>
-    </div>
-    <div class="row">
-        <div id="projects-container" class="col-12 d-flex flex-wrap justify-content-center">
-
-        </div>
-    </div>
-  </div>
-</section>
-
-
-    <!-- Resume Section -->
-    <section id="resume">
-        <div class="container">
-            <div class="section-title">
-                <h2>Resume</h2>
-            </div>
-            <div class="row align-items-center">
-                <div class="col-lg-6 mb-4">
-                    <div class="resume-content">
-                        <h3>Education & Experience</h3>
-                        <div class="resume-item">
-                            <h4>Simon Fraser University</h4>
-                            <p class="resume-meta">Bachelor of Science in Computer Science | Expected 2026</p>
-                            <p><strong>Relevant Coursework:</strong> Data Structures & Algorithms, Database Systems, Software Engineering, Computer Systems, AI</p>
-                        </div>
-                        <div class="resume-item">
-                            <h4>Website Developer - Volunteer</h4>
-                            <p class="resume-meta">The Church in Burnaby | Feb 2025 - Present</p>
-                            <p>Developing responsive website using React.js, Next.js, and Tailwind CSS to enhance community engagement.</p>
-                        </div>
-                        <div class="resume-item">
-                            <h4>Hockey Scorekeeper</h4>
-                            <p class="resume-meta">Canlan Sports ASHL | Sept 2024 - Present</p>
-                            <p>Managed real-time statistics and timekeeping for multiple concurrent hockey matches with 100% accuracy.</p>
-                        </div>
-                        <a href="resume.pdf" class="btn btn-primary mt-3" target="_blank">Download Full Resume (PDF)</a>
+                <section id="projects" class="space-y-5">
+                    <div class="flex items-end justify-between gap-4 border-b border-neutral-200 pb-3">
+                        <h2 class="text-[11px] font-mono uppercase tracking-[0.22em] text-neutral-500">Projects</h2>
+                        <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-400">Selected</span>
                     </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="resume-preview">
-                        <div class="preview-placeholder">
-                            <i class="bi bi-file-earmark-pdf"></i>
-                            <p>Resume Preview</p>
-                            <a href="resume.pdf" class="btn btn-outline-light" target="_blank">View PDF</a>
-                        </div>
-                    </div>
-                </div>
+                    <div id="projects-list" class="space-y-0"></div>
+                </section>
             </div>
-        </div>
-    </section>
 
-    <!-- Contact Section -->
-    <section id="contact">
-        <div class="container">
-            <div class="section-title">
-                <h2>Get In Touch</h2>
-                <p>Feel free to reach out for collaborations or just to say hello!</p>
-            </div>
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <div class="contact-content text-center">
-                        <h3>Let's Work Together</h3>
-                        <p>I'm always open to discussing new opportunities, projects, or just chatting about technology.</p>
-                        <div class="contact-info">
-                            <div class="contact-item">
-                                <i class="bi bi-envelope"></i>
-                                <span>mthwtsng@gmail.com</span>
-                            </div>
-                            <div class="contact-item">
-                                <i class="bi bi-geo-alt"></i>
-                                <span>Burnaby, BC, Canada</span>
-                            </div>
-                        </div>
-                        <div class="social-links">
-                            <a href="https://www.linkedin.com/in/mthwtsng/" target="_blank"><i class="bi bi-linkedin"></i></a>
-                            <a href="https://github.com/mthwtsng" target="_blank"><i class="bi bi-github"></i></a>
-                            <a href="mailto:mthwtsng@gmail.com"><i class="bi bi-envelope"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+            <aside class="lg:sticky lg:top-8">
+                <div class="space-y-8 rounded-none border border-neutral-200 bg-white p-5 sm:p-6">
+                    <section class="space-y-3">
+                        <h2 class="text-[11px] font-mono uppercase tracking-[0.22em] text-neutral-500">Links</h2>
+                        <div id="links-list" class="space-y-2 text-sm"></div>
+                    </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p>&copy; 2025 Matthew Tseng. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+                    <section class="space-y-3">
+                        <h2 class="text-[11px] font-mono uppercase tracking-[0.22em] text-neutral-500">Currently Working On</h2>
+                        <p id="working-on" class="text-sm leading-6 text-neutral-700"></p>
+                    </section>
 
-    <!-- Project Modals -->
-    <!-- Modal 1 -->
-    <div class="modal fade" id="project1Modal" tabindex="-1">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Stock Forum Website</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <img src="" class="img-fluid mb-3">
-                    <p>Full-stack Reddit-style forum application with user authentication and interactive features.</p>
-                    <h6>Key Features:</h6>
-                    <ul>
-                        <li>User authentication and authorization with Spring Security</li>
-                        <li>Post creation, commenting, and voting system</li>
-                        <li>RESTful API design with Spring Boot</li>
-                        <li>Responsive frontend with React and Next.js</li>
-                        <li>PostgreSQL database with complex relationships</li>
-                    </ul>
-                    <h6>Technologies:</h6>
-                    <div class="tech-tags">
-                        <span>Java</span>
-                        <span>Spring Boot</span>
-                        <span>React</span>
-                        <span>Next.js</span>
-                        <span>PostgreSQL</span>
-                        <span>JUnit</span>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <a href="https://github.com/mthwtsng/sports-forum" class="btn btn-outline-dark" target="_blank">View on GitHub</a>
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                </div>
-            </div>
-        </div>
-    </div>
+                    <section class="space-y-3">
+                        <h2 class="text-[11px] font-mono uppercase tracking-[0.22em] text-neutral-500">Tech Stack</h2>
+                        <div id="stack-list" class="flex flex-wrap gap-2"></div>
+                    </section>
 
-    <!-- Modal 2 -->
-    <div class="modal fade" id="project2Modal" tabindex="-1">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Market Alert System</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <img src="" class="img-fluid mb-3">
-                    <p>Discord bot for real-time stock price alerts with efficient caching and database management.</p>
-                    <h6>Key Features:</h6>
-                    <ul>
-                        <li>Asynchronous event-driven system with Asyncio</li>
-                        <li>TTL-based caching reducing API calls by 40%</li>
-                        <li>MongoDB for scalable alert management</li>
-                        <li>Real-time notifications via Discord</li>
-                        <li>Structured logging and error handling</li>
-                    </ul>
-                    <h6>Technologies:</h6>
-                    <div class="tech-tags">
-                        <span>Python</span>
-                        <span>Asyncio</span>
-                        <span>MongoDB</span>
-                        <span>Pandas</span>
-                        <span>Discord API</span>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <a href="https://github.com/mthwtsng/StockAlertBot" class="btn btn-outline-dark" target="_blank">View on GitHub</a>
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                </div>
-            </div>
-        </div>
-    </div>
+                    <section class="space-y-3">
+                        <h2 class="text-[11px] font-mono uppercase tracking-[0.22em] text-neutral-500">Contact</h2>
+                        <div id="contact-list" class="space-y-2 text-sm"></div>
+                    </section>
 
-    <!-- Modal 3 -->
-    <div class="modal fade" id="project3Modal" tabindex="-1">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Gait Analysis Toolkit</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    <section class="space-y-3">
+                        <h2 class="text-[11px] font-mono uppercase tracking-[0.22em] text-neutral-500">Resume</h2>
+                        <a href="resume.pdf" target="_blank" rel="noreferrer" class="inline-flex border border-neutral-300 px-3 py-2 text-sm text-neutral-900 transition hover:border-neutral-900 hover:bg-neutral-100">
+                            Download PDF
+                        </a>
+                    </section>
                 </div>
-                <div class="modal-body">
-                    <img src="img/gait_analysis.png" class="img-fluid mb-3" alt="Gait Analysis">
-                    <p>Data analysis pipeline for processing accelerometer data to detect gait patterns and asymmetry.</p>
-                    <h6>Key Features:</h6>
-                    <ul>
-                        <li>Processed 100,000+ accelerometer data points</li>
-                        <li>Digital signal processing with Butterworth filtering and FFT</li>
-                        <li>PCA for automated asymmetry detection</li>
-                        <li>Data visualization with Matplotlib and Seaborn</li>
-                        <li>Step feature extraction and gait cycle analysis</li>
-                    </ul>
-                    <h6>Technologies:</h6>
-                    <div class="tech-tags">
-                        <span>Python</span>
-                        <span>Pandas</span>
-                        <span>NumPy</span>
-                        <span>SciPy</span>
-                        <span>scikit-learn</span>
-                        <span>Matplotlib</span>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <a href="https://github.com/mthwtsng/Gait-Analysis" class="btn btn-outline-dark" target="_blank">View on GitHub</a>
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                </div>
-            </div>
+            </aside>
         </div>
-    </div>
+    </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script type="module" src="script.js"></script>
+    <script src="projects.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

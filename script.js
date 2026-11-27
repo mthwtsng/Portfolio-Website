@@ -2,78 +2,52 @@ const projects = window.projectsData || [];
 
 const experience = [
   {
-    title: 'Software Engineering Co-op (Security Applications)',
+    title: 'Software Developer Intern',
+    org: 'Clio',
+    date: 'Sep 2026 – Present',
+    points: [
+      'Cut database queries <strong>62%</strong> in a high-traffic Rails/MySQL transaction-matching pipeline by reusing loaded records and batching lookups, lowering production p95 latency <strong>33%</strong>.',
+      'Rewrote bulk ledger updates under MySQL row locks from per-record ORM writes to batched SQL, taking p95 from <strong>~4.5s to ~2.1s</strong>; deadlocks now roll back the whole operation to keep the ledger consistent.',
+      'Eliminated N+1 queries across five shared code paths with association preloading: <strong>99%</strong> fewer queries and worst-case load time down from <strong>10.5s to 1.3s</strong>.',
+      'Built a resumable <strong>Sidekiq</strong> job framework with claim-based batching, per-record outcomes, and live <strong>ActionCable</strong> updates, moving an 8.7s p99 bulk action off the request path.',
+      'Extended a backward-compatible <strong>Protobuf/Kafka</strong> event contract across two services to carry audit metadata, with cross-repo compatibility tests and legacy fallbacks.'
+    ]
+  },
+  {
+    title: 'Software Engineering Co-op',
     org: 'Forward Security',
-    date: 'Jan 2026 - Present',
-    summary: 'Transformed a CLI reporting tool into a Next.js and Docker web platform, refactored XLSX data processing, and added Pytest and GitHub Actions workflows.'
-  },
-  {
-    title: 'Website Developer - Volunteer',
-    org: 'The Church in Burnaby',
-    date: 'Feb 2025 - May 2025',
-    summary: 'Building and maintaining a responsive site with React, Next.js, and Tailwind CSS.'
-  },
-  {
-    title: 'Hockey Scorekeeper',
-    org: 'Canlan Sports ASHL',
-    date: 'Sept 2024 - Dec 2025',
-    summary: 'Managed live statistics and timekeeping across concurrent hockey games with high accuracy.'
+    date: 'Jan 2026 – Jul 2026',
+    points: [
+      'Rebuilt a legacy CLI reporting tool as a self-service <strong>Next.js</strong> and <strong>Docker</strong> platform, cutting report generation time <strong>85%</strong>.',
+      'Refactored the pipeline to turn raw XLSX assessment data into audit-ready deliverables, validated against <strong>OWASP ASVS/MASVS</strong>.',
+      'Automated multi-arch Docker builds and releases to Azure Container Registry through GitHub Actions, gated by Pytest regression suites.',
+      'Added OpenGrep, Gitleaks, and Grype to CI/CD for code, secret, and container-vulnerability scanning.'
+    ]
   }
 ];
 
 const links = [
-  {
-    label: 'GitHub',
-    href: 'https://github.com/mthwtsng'
-  },
-  {
-    label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/mthwtsng/'
-  },
-  {
-    label: 'matthewtseng.ca',
-    href: 'https://matthewtseng.ca'
-  }
+  { label: 'GitHub', href: 'https://github.com/mthwtsng' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/mthwtsng/' },
+  { label: 'matthewtseng.ca', href: 'https://matthewtseng.ca' }
 ];
 
 const stack = [
-  'Python',
-  'Java',
-  'JavaScript',
-  'C',
-  'Rust',
-  'SQL',
-  'TypeScript',
-  'React',
-  'Next.js',
-  'Spring Boot',
-  'FastAPI',
-  'Pandas',
-  'NumPy',
-  'Pytest',
-  'PostgreSQL',
-  'MongoDB',
-  'DynamoDB',
-  'Docker',
-  'AWS',
-  'Linux',
-  'Postman',
-  'Git'
+  'Python', 'Java', 'Rust', 'Ruby', 'JavaScript', 'TypeScript', 'SQL', 'C',
+  'Ruby on Rails', 'Spring Boot', 'React', 'Next.js', 'FastAPI', 'Sidekiq',
+  'MySQL', 'PostgreSQL', 'MongoDB', 'DynamoDB', 'Redis', 'Kafka',
+  'Docker', 'AWS', 'GCP', 'Azure', 'Linux', 'GitHub Actions',
+  'Pandas', 'NumPy', 'Pytest'
 ];
 
 const contact = [
-  {
-    label: 'Email',
-    value: 'mthwtsng@gmail.com',
-    href: 'mailto:mthwtsng@gmail.com'
-  },
-  {
-    label: 'Location',
-    value: 'Vancouver, BC'
-  }
+  { label: 'Email', value: 'mthwtsng@gmail.com', href: 'mailto:mthwtsng@gmail.com' },
+  { label: 'Location', value: 'Vancouver, BC' }
 ];
 
-const workingOn = 'Building security applications at Forward Security and continuing to ship smaller full-stack and systems projects.';
+const seeking = 'Backend, security tooling, infrastructure, and full-stack software engineering internships or co-ops.';
+
+const workingOn = 'Improving performance and reliability of Rails/MySQL systems at Clio, and refining my systems projects with clearer architecture and telemetry.';
 
 const linkIcons = {
   GitHub: `
@@ -103,24 +77,27 @@ document.addEventListener('DOMContentLoaded', () => {
   renderStack('#stack-list', stack);
   renderContact('#contact-list', contact);
 
+  const seekingNode = document.querySelector('#seeking');
+  if (seekingNode) seekingNode.textContent = seeking;
+
   const workingOnNode = document.querySelector('#working-on');
-  if (workingOnNode) {
-    workingOnNode.textContent = workingOn;
-  }
+  if (workingOnNode) workingOnNode.textContent = workingOn;
 });
 
 function renderList(containerSelector, items, renderer) {
   const container = document.querySelector(containerSelector);
-
-  if (!container) {
-    return;
-  }
-
+  if (!container) return;
   container.innerHTML = items.map(renderer).join('');
 }
 
+function bulletList(points) {
+  return `<ul class="bullets">${points.map(p => `<li>${p}</li>`).join('')}</ul>`;
+}
+
+const chipClass = 'border border-neutral-200 px-2 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-600';
+
 function renderExperienceItem(item) {
-  return `<article class="border-b border-neutral-200 py-4 last:border-b-0"><div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between"><div class="space-y-1"><h3 class="text-sm font-medium text-neutral-900">${item.title}</h3><p class="text-sm text-neutral-600">${item.org}</p></div><p class="font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-500 sm:text-right">${item.date}</p></div><p class="mt-3 max-w-2xl text-sm leading-6 text-neutral-700">${item.summary}</p></article>`;
+  return `<article class="border-b border-neutral-200 py-4 last:border-b-0"><div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between"><div class="space-y-1"><h3 class="text-sm font-medium text-neutral-900">${item.title}</h3><p class="text-sm text-neutral-600">${item.org}</p></div><p class="font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-500 sm:text-right">${item.date}</p></div>${bulletList(item.points)}</article>`;
 }
 
 function renderProjectItem(project) {
@@ -128,45 +105,35 @@ function renderProjectItem(project) {
     ? `<a href="${project.githubUrl}" target="_blank" rel="noreferrer" class="font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-500 transition hover:text-neutral-900">GitHub</a>`
     : '<span class="font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-400">Private</span>';
 
-  return `<article class="border-b border-neutral-200 py-4 last:border-b-0"><div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between"><div class="space-y-1"><h3 class="text-sm font-medium text-neutral-900">${project.title}</h3><p class="max-w-2xl text-sm leading-6 text-neutral-700">${project.description}</p></div>${projectLink}</div><div class="mt-3 flex flex-wrap gap-2">${project.technologies.map(tech => `<span class="border border-neutral-200 px-2 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-600">${tech}</span>`).join('')}</div></article>`;
+  const tech = project.stack.split(', ').map(t => `<span class="${chipClass}">${t}</span>`).join('');
+
+  return `<article class="border-b border-neutral-200 py-4 last:border-b-0"><div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between"><h3 class="text-sm font-medium text-neutral-900">${project.title}</h3>${projectLink}</div>${bulletList(project.points)}<div class="mt-3 flex flex-wrap gap-2">${tech}</div></article>`;
 }
 
 function renderLinks(containerSelector, items) {
   const container = document.querySelector(containerSelector);
-
-  if (!container) {
-    return;
-  }
+  if (!container) return;
 
   container.innerHTML = items.map(item => {
     const icon = linkIcons[item.label] || linkIcons['matthewtseng.ca'];
-
     return `<a href="${item.href}" target="_blank" rel="noreferrer" class="portfolio-link group flex items-center justify-between gap-3 border-b border-neutral-200 pb-3 text-neutral-700 transition hover:text-neutral-900 last:border-b-0 last:pb-0"><span class="flex items-center gap-3"><span class="portfolio-link__icon text-neutral-500 transition group-hover:text-neutral-900">${icon}</span><span class="portfolio-link__label text-sm">${item.label}</span></span><span class="portfolio-link__arrow font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-400 transition group-hover:text-neutral-700">Open</span></a>`;
   }).join('');
 }
 
 function renderStack(containerSelector, items) {
   const container = document.querySelector(containerSelector);
-
-  if (!container) {
-    return;
-  }
-
-  container.innerHTML = items.map(item => `<span class="border border-neutral-200 px-2 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-600">${item}</span>`).join('');
+  if (!container) return;
+  container.innerHTML = items.map(item => `<span class="${chipClass}">${item}</span>`).join('');
 }
 
 function renderContact(containerSelector, items) {
   const container = document.querySelector(containerSelector);
-
-  if (!container) {
-    return;
-  }
+  if (!container) return;
 
   container.innerHTML = items.map(item => {
     const value = item.href
       ? `<a href="${item.href}" class="text-neutral-700 transition hover:text-neutral-900">${item.value}</a>`
       : `<span class="text-neutral-700">${item.value}</span>`;
-
     return `<div class="flex items-start justify-between gap-4 border-b border-neutral-200 pb-2 last:border-b-0 last:pb-0"><span class="font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-500">${item.label}</span><div class="text-right text-sm">${value}</div></div>`;
   }).join('');
 }
